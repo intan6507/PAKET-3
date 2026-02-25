@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CATALOG PRO - Premium Distributor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; background-color: #050505; color: #eee; margin: 0; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+        /* SLIDER PROMO */
+        .slider-container { position: relative; height: 100vh; width: 100%; overflow: hidden; z-index: 10; }
+        .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease-in-out; display: flex; align-items: center; justify-content: center; background-size: cover; background-position: center; }
+        .slide.active { opacity: 1; }
+        .slide::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.9)); }
+
+        .glass-premium { background: rgba(15, 15, 15, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .gold-gradient { background: linear-gradient(135deg, #d4af37 0%, #f2d06b 50%, #b8860b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-gold { background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%); color: #000; font-weight: 800; transition: 0.4s; }
+        
+        #modal { display: none; background: rgba(0,0,0,0.95); backdrop-filter: blur(25px); z-index: 1000; }
+        section { position: relative; z-index: 20; }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav class="fixed w-full z-[100] glass-premium py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter text-white">CATALOG<span class="gold-gradient">PRO.</span></div>
+            <div class="hidden md:flex space-x-8 text-[10px] font-bold uppercase tracking-widest">
+                <a href="#katalog" class="hover:text-yellow-500 transition">Collections</a>
+                <a href="#cek-ongkir" class="hover:text-yellow-500 transition">Shipping</a>
+                <a href="#order" class="hover:text-yellow-500 transition">Order</a>
+            </div>
+            <div class="text-[10px] font-bold py-2 px-5 border border-yellow-500/50 rounded-full text-yellow-500 uppercase italic">Verified Distributor</div>
+        </div>
+    </nav>
+
+    <div class="slider-container">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600');">
+            <div class="relative z-20 text-center px-6">
+                <span class="gold-gradient text-[11px] font-bold uppercase tracking-[0.6em] mb-4 block">Seasonal Promo</span>
+                <h1 class="text-6xl md:text-8xl font-bold text-white mb-6 uppercase">New Arrival <br>2026</h1>
+                <a href="#katalog" class="btn-gold px-10 py-4 rounded-full text-[10px] uppercase tracking-widest">Lihat Koleksi</a>
+            </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1491933382434-500287f9b54b?q=80&w=1600');">
+            <div class="relative z-20 text-center px-6">
+                <span class="text-yellow-500 text-[11px] font-bold uppercase tracking-[0.6em] mb-4 block">Gadget Flash Sale</span>
+                <h1 class="text-6xl md:text-8xl font-bold text-white mb-6 uppercase">Elite <br>Electronics</h1>
+                <a href="#order" class="btn-gold px-10 py-4 rounded-full text-[10px] uppercase tracking-widest">Ambil Kuota Stok</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-10 bg-black/50 relative z-20 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center items-center gap-10 opacity-40 grayscale hover:grayscale-0 transition duration-500">
+            <span class="text-xl font-bold tracking-widest"><i class="fas fa-shipping-fast mr-2"></i> J&T CARGO</span>
+            <span class="text-xl font-bold tracking-widest"><i class="fas fa-box mr-2"></i> LALAMOVE</span>
+            <span class="text-xl font-bold tracking-widest"><i class="fas fa-shield-alt mr-2"></i> ASURANSI KURIR</span>
+            <span class="text-xl font-bold tracking-widest"><i class="fas fa-check-circle mr-2"></i> TERVERIFIKASI</span>
+        </div>
+    </div>
+
+    <section id="katalog" class="py-32 px-6"> 
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold gold-gradient uppercase italic mb-8">Stock Terkini</h2>
+                <div class="flex justify-center gap-4">
+                    <button onclick="filterKatalog('all', this)" class="bg-yellow-500 text-black px-8 py-2 rounded-full text-[10px] font-bold uppercase">Semua</button>
+                    <button onclick="filterKatalog('fashion', this)" class="border border-white/10 px-8 py-2 rounded-full text-[10px] font-bold uppercase text-white">Fashion</button>
+                    <button onclick="filterKatalog('gadget', this)" class="border border-white/10 px-8 py-2 rounded-full text-[10px] font-bold uppercase text-white">Gadget</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="gadget">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('Studio Headset', 'Rp 1.250k', 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600', 'Audio studio grade dengan noise cancelling.')">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">Studio Headset</p>
+                    <button onclick="tambahKeOrder('Studio Headset')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="fashion">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('Red Sneakers', 'Rp 890k', 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600', 'Edisi lari perkotaan premium.')">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">Red Sneakers</p>
+                    <button onclick="tambahKeOrder('Red Sneakers')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="fashion">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('Luxury Watch', 'Rp 3.500k', 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600', 'Jam tangan premium silver stainless.')">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">Luxury Watch</p>
+                    <button onclick="tambahKeOrder('Luxury Watch')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="fashion">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('Leather Bag', 'Rp 1.450k', 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600', 'Tas kulit asli multifungsi.')">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">Leather Bag</p>
+                    <button onclick="tambahKeOrder('Leather Bag')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="gadget">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('Retro Camera', 'Rp 8.200k', 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600', 'Mirrorless pro dengan gaya klasik.')">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">Retro Camera</p>
+                    <button onclick="tambahKeOrder('Retro Camera')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="fashion">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('Gold Shades', 'Rp 350k', 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600', 'Premium UV Protection.')">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">Gold Shades</p>
+                    <button onclick="tambahKeOrder('Gold Shades')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="fashion">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('Modern Hoodie', 'Rp 450k', 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600', 'Koleksi musim dingin premium.')">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">Modern Hoodie</p>
+                    <button onclick="tambahKeOrder('Modern Hoodie')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="gadget">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('AI Speaker', 'Rp 1.100k', 'https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=600', 'Speaker pintar masa depan.')">
+                        <img src="https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">AI Speaker</p>
+                    <button onclick="tambahKeOrder('AI Speaker')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="gadget">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('Gaming Mouse', 'Rp 750k', 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600', 'Mouse RGB dengan DPI tinggi.')">
+                        <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">Gaming Mouse</p>
+                    <button onclick="tambahKeOrder('Gaming Mouse')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="gadget">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('Smart Watch', 'Rp 2.100k', 'https://images.unsplash.com/photo-1544117519-31a4b719223d?auto=format&fit=crop&w=600', 'Pelacak kesehatan dan notifikasi.')">
+                        <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">Smart Watch</p>
+                    <button onclick="tambahKeOrder('Smart Watch')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="fashion">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('Denim Jacket', 'Rp 650k', 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600', 'Jaket denim kualitas ekspor.')">
+                        <img src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">Denim Jacket</p>
+                    <button onclick="tambahKeOrder('Denim Jacket')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+
+                <div class="product-item glass-premium rounded-3xl p-5 group" data-category="fashion">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-5 cursor-pointer" onclick="openModal('Travel Backpack', 'Rp 850k', 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600', 'Tas punggung tahan air untuk travel.')">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <p class="text-lg font-bold text-white mb-4 italic uppercase">Travel Backpack</p>
+                    <button onclick="tambahKeOrder('Travel Backpack')" class="w-full py-4 border border-white/10 rounded-xl text-[10px] font-bold uppercase hover:bg-yellow-500 hover:text-black transition">Add to Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-10">
+        <div id="cek-ongkir" class="glass-premium p-10 rounded-[35px]">
+            <h3 class="text-2xl font-bold mb-6 gold-gradient uppercase italic">Shipping Hub</h3>
+            <div class="flex gap-2">
+                <input type="text" id="kota" placeholder="Masukkan Kota Tujuan" class="flex-1 bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-yellow-500">
+                <button onclick="hitungOngkir()" class="btn-gold px-6 rounded-xl"><i class="fas fa-search"></i></button>
+            </div>
+            <div id="res-ongkir" class="hidden mt-6 p-4 border border-yellow-500/20 rounded-xl text-yellow-500 text-sm animate-pulse"></div>
+        </div>
+        <div id="faq" class="glass-premium p-10 rounded-[35px]">
+            <h3 class="text-2xl font-bold mb-6 gold-gradient uppercase italic">Help & FAQ</h3>
+            <div class="space-y-4 text-xs">
+                <details class="group border-b border-white/5 pb-2">
+                    <summary class="list-none font-bold cursor-pointer text-white flex justify-between">Minimal Order? <i class="fas fa-plus"></i></summary>
+                    <p class="mt-2 text-gray-400">Pemesanan minimal adalah 12 pcs (bisa campur model) untuk mendapatkan harga distributor.</p>
+                </details>
+                <details class="group border-b border-white/5 pb-2">
+                    <summary class="list-none font-bold cursor-pointer text-white flex justify-between">Jadwal Pengiriman? <i class="fas fa-plus"></i></summary>
+                    <p class="mt-2 text-gray-400">Order sebelum jam 15:00 WIB dikirim pada hari yang sama.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="py-32 px-6">
+        <div class="max-w-3xl mx-auto glass-premium p-12 rounded-[40px] border-t-2 border-yellow-500/30">
+            <h2 class="text-center text-4xl font-bold mb-10 gold-gradient uppercase italic">Bulk Order Form</h2>
+            <div class="space-y-5">
+                <input type="text" id="nama" placeholder="Nama Lengkap / ID Distributor" class="w-full bg-black/40 border border-white/10 p-5 rounded-2xl outline-none focus:border-yellow-500 transition">
+                <textarea id="pesanan" placeholder="Daftar SKU & Jumlah..." class="w-full bg-black/40 border border-white/10 p-5 rounded-2xl h-44 outline-none focus:border-yellow-500 font-mono"></textarea>
+                <button onclick="kirimWA()" class="w-full btn-gold py-6 rounded-2xl text-xs uppercase tracking-[0.4em] hover:scale-105 active:scale-95 transition">Submit Order to WhatsApp</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal" class="fixed inset-0 flex items-center justify-center p-6">
+        <div class="glass-premium max-w-4xl w-full rounded-[40px] overflow-hidden flex flex-col md:flex-row relative">
+            <button onclick="closeModal()" class="absolute top-8 right-8 text-white text-2xl z-50"><i class="fas fa-times"></i></button>
+            <div class="md:w-1/2 aspect-square"><img id="modal-img" class="w-full h-full object-cover"></div>
+            <div class="p-12 md:w-1/2 flex flex-col justify-center">
+                <h2 id="modal-title" class="text-4xl font-bold gold-gradient mb-4"></h2>
+                <p id="modal-price" class="text-2xl font-bold text-white mb-6"></p>
+                <p id="modal-desc" class="text-gray-400 mb-10"></p>
+                <button id="modal-btn" class="btn-gold py-5 rounded-2xl text-[10px] uppercase">Konfirmasi Item</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // SLIDER SCRIPT
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, 5000);
+
+        // --- ANIMASI NEURAL NETWORK ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function init() {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5
+                });
+            }
+        }
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.fillStyle = 'rgba(212, 175, 55, 0.3)';
+                ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2); ctx.fill();
+            });
+            for(let i=0; i<particles.length; i++){
+                for(let j=i; j<particles.length; j++){
+                    let dist = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
+                    if(dist < 100){
+                        ctx.strokeStyle = `rgba(212, 175, 55, ${1 - dist/100})`;
+                        ctx.lineWidth = 0.2;
+                        ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+        init(); draw();
+        window.addEventListener('resize', init);
+
+        // --- CORE FUNCTIONS ---
+        function filterKatalog(kat, btn) {
+            // Update button styles
+            const buttons = btn.parentElement.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.classList.remove('bg-yellow-500', 'text-black');
+                b.classList.add('border', 'border-white/10', 'text-white');
+            });
+            btn.classList.add('bg-yellow-500', 'text-black');
+            btn.classList.remove('border', 'border-white/10', 'text-white');
+
+            // Filter items
+            document.querySelectorAll('.product-item').forEach(i => {
+                i.style.display = (kat === 'all' || i.dataset.category === kat) ? 'block' : 'none';
+            });
+        }
+
+        function openModal(t, p, i, d) {
+            document.getElementById('modal-title').innerText = t;
+            document.getElementById('modal-price').innerText = p;
+            document.getElementById('modal-img').src = i;
+            document.getElementById('modal-desc').innerText = d;
+            document.getElementById('modal-btn').onclick = () => { tambahKeOrder(t); closeModal(); };
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+        function tambahKeOrder(n) { 
+            document.getElementById('pesanan').value += `- ${n} (Qty: )\n`; 
+            window.location.href = "#order"; 
+        }
+
+        function hitungOngkir() {
+            const k = document.getElementById('kota').value;
+            const r = document.getElementById('res-ongkir');
+            if(!k) return;
+            r.classList.remove('hidden');
+            r.innerHTML = `<i class="fas fa-truck-moving mr-2"></i> Estimasi ke ${k}: Rp 25.000 - Rp 45.000 (Reguler)`;
+        }
+
+        function kirimWA() {
+            const n = document.getElementById('nama').value;
+            const p = document.getElementById('pesanan').value;
+            if(!n || !p) { alert("Lengkapi nama dan daftar pesanan!"); return; }
+            window.open(`https://wa.me/628123456789?text=Order Distributor: ${n}\n\n${encodeURIComponent(p)}`);
+        }
+    </script>
+</body>
+</html>
